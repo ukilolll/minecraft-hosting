@@ -1,0 +1,13 @@
+data/
+
+backend/cache/
+backend/tmp/
+backend/.env
+
+containerHost/cache/
+containerHost/tmp/
+containerHost/.env
+
+hoster/
+test/
+dump.sql

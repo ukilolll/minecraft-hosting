@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  postgresDB:
+    image: postgres:latest
+    container_name: postgresDB
+    environment:
+      POSTGRES_DB: minecraftHosting
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - brid
+    restart: unless-stopped
+  postgres_admin:
+    image: dpage/pgadmin4
+    container_name: postgres_admin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgresDB
+    networks:
+      - brid
+    restart: unless-stopped
+
+networks:
+  brid:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local

@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package hoster;
+option go_package = "/proto;proto";
+
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+
+service Manage {
+  rpc HostServer (HostServerReq) returns (HostServerResp);
+  rpc DeleteServer (DeleteServerReq) returns (DeleteServerResp);
+}
+
+service Monitor{
+
+}
+
+enum ErrorType {
+  ERROR_NONE = 0;       
+  ERROR_HTTP = 1;       
+  ERROR_SERVER = 2;     
+}
+
+
+message Error {
+    ErrorType type = 1; 
+    string message = 2;
+    int32 httpStatus = 3;
+}
+
+message HostServerReq {
+  uint32 memory = 1;
+  uint32 cpu = 2;
+  uint32 containerId = 3;
+  string userId = 4;
+}
+
+message HostServerResp {
+  Error error = 1;
+  uint32 port = 2;
+}
+
+message DeleteServerReq {
+  uint32 containerId = 1;
+  string UserId = 2;
+}
+
+message DeleteServerResp{
+  Error error = 1;
+}
