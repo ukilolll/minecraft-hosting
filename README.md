@@ -107,12 +107,12 @@ HOST=http://localhost:8080
 ORIGIN=http://localhost:3000
 
 # Database Configuration
-DATABASE_URL=postgres://postgres:admin@localhost:5432/minecraftHosting
+DATABASE_URL=postgres://postgres:admin@localhost:5432/your_db_name
 DB_HOST=localhost
 DB_PORT=5432
-DB_USER=postgres
-DB_PASSWORD=admin
-DB_NAME=minecraftHosting
+DB_USER=your_db_username
+DB_PASSWORD=your_db_password
+DB_NAME=your_db_name
 
 # OAuth Configuration
 OAUTH2_CLIENT_ID_GOOGLE=your_google_client_id
@@ -153,7 +153,7 @@ The application automatically initializes the database on startup via `database.
 To manually restore from dump:
 
 ```bash
-psql -U postgres -h localhost -d minecraftHosting < database/dump.sql
+psql -U postgres -h localhost -d your_db_name < database/dump.sql
 ```
 
 ## Configuration
