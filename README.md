@@ -69,9 +69,43 @@ backend/
 ├── proto/                 # Protocol Buffer files
 │   ├── hoster.pb.go      # Generated pb file
 │   └── hoster_grpc.pb.go # Generated gRPC file
-├── cache/                 # Caching logic (if applicable)
-└── test/                  # Manual testing utilities
+
+containerHost/
+├── main.go                 # Application entry point
+├── go.mod                  # Go module definition
+├── auth/                   # Authentication handlers
+│   ├── db.go              # Authentication database queries
+│   ├── handler.go         # Auth endpoint handlers
+│   ├── other.go           # Additional auth logic
+│   └── type.go            # Auth data types
+├── controllers/           # gRPC and API handlers
+│   ├── manage/            # Container management
+│   │   ├── grpcHandler.go # gRPC management handlers
+│   │   ├── handler.go     # REST API handlers
+│   │   ├── service.go     # Business logic
+│   │   └── type.go        # Data types
+│   └── monitor/           # Container monitoring
+│       ├── grpcHandler.go # gRPC monitoring handlers
+│       ├── handler.go     # REST API handlers
+│       ├── middleware.go  # Request middleware
+│       ├── service.go     # Business logic
+│       └── type.go        # Data types
+├── database/              # Database initialization & queries
+│   ├── db.go             # Database connection setup
+│   └── tables.go         # Database schema definitions
+├── pkg/                   # Utility packages
+│   ├── apiHandler.go     # Common API response handlers
+│   ├── environment.go    # Environment variable loading
+│   ├── grpc.go           # gRPC configuration
+│   ├── helper.go         # Helper functions
+│   └── portHandler.go    # Port management utilities
+├── proto/                 # Protocol Buffer files
+│   ├── hoster.pb.go      # Generated pb file
+│   └── hoster_grpc.pb.go # Generated gRPC file
 ```
+
+proto/ #Project protocol file
+gen_proto.sh #Gen Protocol Buffer files to backend and containerHost directory
 
 ## Prerequisites
 
