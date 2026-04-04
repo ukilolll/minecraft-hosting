@@ -58,8 +58,8 @@ backend/
 │   └── payment/           # Payment processing
 ├── database/              # Database initialization & queries
 │   ├── db.go             # Database connection setup
-│   ├── tables.go         # Database schema definitions
-│   └── dump.sql          # Database schema dump
+│   └── tables.go         # Database schema definitions
+│   
 ├── pkg/                   # Utility packages
 │   ├── apiHandler.go     # Common API response handlers
 │   ├── environment.go    # Environment variable loading
